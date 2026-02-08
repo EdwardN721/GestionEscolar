@@ -1,0 +1,20 @@
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+
+# IDE files
+.idea/
+riderModule.iml
+/_ReSharper.Caches/
+
+appsettings.json
+
+"GestionEscolar.API/appsettings.json"
+"GestionEscolar.API/bin/"
+"GestionEscolar.API/obj/"
+"GestionEscolar.Infrastructure/bin/"
+"GestionEscolar.Infrastructure/bin\Debug/"
+
+
