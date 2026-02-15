@@ -11,4 +11,5 @@ public interface IGenericRepository<T>
     public Task AddAsync(T entity);
     public void UpdateAsync(T entity);
     public void DeleteAsync(T entity);
+    public Task<T?> GetByIdWhithIncludesAsync(Guid id, params string[] includes);
 }

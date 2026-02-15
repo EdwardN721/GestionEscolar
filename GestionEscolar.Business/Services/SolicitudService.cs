@@ -80,9 +80,16 @@ public class SolicitudService : ISolicitudService
         }
     }
 
-    public Task<SolicitudDto?> ObtenerSolicitud(Guid id)
+    public async Task<SolicitudDto?> ObtenerSolicitud(Guid id)
     {
-        throw new NotImplementedException();
+        Solicitud? solicitud = await _unitOfWork.Solicitudes.GetByIdWhithIncludesAsync(
+            id,
+            "Alumno",
+            "Servicio",
+            "Documentos");
+        
+        if (solicitud == null) return null;
+        return solicitud.MapToDto();
     }
 
     #region MetodosPrivados

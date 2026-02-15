@@ -57,4 +57,16 @@ public class GenericRepository<T> : IGenericRepository<T> where T :
         }
         _dbSet.Remove(entity);
     }
+
+    public async Task<T?> GetByIdWhithIncludesAsync(Guid id, params string[] includes)
+    {
+        IQueryable<T> query = _dbSet;
+
+        foreach (string include in includes)
+        {
+            query = query.Include(include);
+        }
+        
+        return await query.SingleOrDefaultAsync(p => p.Id == id); 
+    }
 }

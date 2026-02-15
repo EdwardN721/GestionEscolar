@@ -1,20 +1,23 @@
 bin/
 obj/
-/packages/
-riderModule.iml
-/_ReSharper.Caches/
-
-# IDE files
+packages/
 .idea/
 riderModule.iml
-/_ReSharper.Caches/
-
+_ReSharper.Caches/
 appsettings.json
 
-"GestionEscolar.API/appsettings.json"
+"GestionEscolar.API/Logs/"
+GestionEscolar.API/appsettings.json
 "GestionEscolar.API/bin/"
 "GestionEscolar.API/obj/"
 "GestionEscolar.Infrastructure/bin/"
-"GestionEscolar.Infrastructure/bin\Debug/"
+"GestionEscolar.Infrastructure/obj/"
+"GestionEscolar.Infrastructure/bin\\Debug/"
 
-
+GestionEscolar.Infrastructure/bin\\Debug/
+GestionEscolar.API/Logs/
+GestionEscolar.API/bin/
+GestionEscolar.API/obj/
+GestionEscolar.Infrastructure/bin/
+GestionEscolar.Infrastructure/obj/
+GestionEscolar.Infrastructure/bin\\Debug/
