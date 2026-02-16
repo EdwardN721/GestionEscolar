@@ -1,27 +1,15 @@
-using Microsoft.EntityFrameworkCore;
-using System.Text.Json.Serialization;
-using GestionEscolar.API.Middleware;
-using GestionEscolar.Model.Interfaces;
-using GestionEscolar.Business.Services;
-using GestionEscolar.Business.Interfaces;
-using GestionEscolar.Infrastructure.Data;
-using GestionEscolar.Infrastructure.Services;
-using GestionEscolar.Model.Interfaces.Services;
-using GestionEscolar.Infrastructure.Repositories;
 using Serilog;
+using GestionEscolar.API.Filters;
+using GestionEscolar.API.Middleware;
+using Microsoft.EntityFrameworkCore;
+using GestionEscolar.API.Extensions;
+using System.Text.Json.Serialization;
+using GestionEscolar.Infrastructure.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("AllowFrontend",
-        policy =>
-        {
-            policy.WithOrigins("http://localhost:4200") // Puerto por defecto de Next.js
-                .AllowAnyHeader()
-                .AllowAnyMethod();
-        });
-});
+//Cors
+builder.Services.AddCorsExtension(builder.Configuration);
 
 Log.Logger = new LoggerConfiguration()
     .ReadFrom.Configuration(builder.Configuration)
@@ -35,17 +23,21 @@ builder.Host.UseSerilog();
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(connectionString));
-    
-builder.Services.AddScoped<IBlobStorageService, AzureBlobStorageService>();
-builder.Services.AddSingleton<IServiceBusService, AzureServiceBusService>();
 
-builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-builder.Services.AddScoped<ICatalogoService, CatalogoServicioService>();
-builder.Services.AddScoped<IAlumnosService, AlumnoService>();
-builder.Services.AddScoped<ISolicitudService, SolicitudService>();
-builder.Services.AddScoped<IDocumentoService, DocumentoService>();
+// DB
+builder.Services.AddAppDbContext(builder.Configuration);
 
-builder.Services.AddControllers();
+// FluentValidation
+builder.Services.AddValidationServices();
+
+// Servicios
+builder.Services.AddServices();
+
+
+builder.Services.AddControllers(options =>
+{
+    options.Filters.Add<AsyncValidationFilter>();
+});
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 

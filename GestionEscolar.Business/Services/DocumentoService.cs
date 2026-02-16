@@ -23,7 +23,7 @@ public class DocumentoService : IDocumentoService
         Documento? documento = await _unitOfWork.Documentos.GetByIdAsync(dto.IdDocumento);
         if (documento == null) throw new NotFoundException("Documento no encontrado");
 
-        documento.EstadoValidacion = dto.NuevoEstado;
+        documento.EstadoValidacion = dto.Estado;
         
         _unitOfWork.Documentos.UpdateAsync(documento);
         await _unitOfWork.SaveChangesAsync();

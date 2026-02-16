@@ -43,8 +43,8 @@ public class SolicitudController : ControllerBase
         { 
             IdAlumno = request.IdAlumno,
             IdServicio = request.IdServicio,
-            NombreArchivoOriginal = request.NombreOriginal,
-            PesoEnBytes = request.PesoTotal, 
+            NombreOriginal = request.NombreOriginal,
+            PesoTotal = request.PesoTotal, 
         };
         
         var idSolicitud = await _solicitudService.CrearSolicitudCompleta(

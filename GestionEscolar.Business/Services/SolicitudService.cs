@@ -45,10 +45,10 @@ public class SolicitudService : ISolicitudService
             {
                 Id = Guid.NewGuid(),
                 IdSolicitud = solicitud.Id,
-                NombreOriginal = dto.NombreArchivoOriginal,
+                NombreOriginal = dto.NombreOriginal,
                 UrlArchivo = urlArchivosFinal,
                 BlobName = blobNameTemporal,
-                Peso = dto.PesoEnBytes,
+                Peso = dto.PesoTotal,
                 FechaCarga = DateTime.UtcNow,
                 EstadoValidacion = EnumEstadoValidacion.Cargado
             };

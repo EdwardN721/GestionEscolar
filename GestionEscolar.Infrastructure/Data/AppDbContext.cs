@@ -17,6 +17,11 @@ public class AppDbContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<Alumno>().HasQueryFilter(x => !x.Eliminado);
+        modelBuilder.Entity<Solicitud>().HasQueryFilter(x => !x.Eliminado);
+        modelBuilder.Entity<Documento>().HasQueryFilter(x => !x.Eliminado);
+        modelBuilder.Entity<CategoriaServicio>().HasQueryFilter(x => !x.Eliminado);
         
         modelBuilder.Entity<Solicitud>()
             .HasOne(s => s.Alumno)
